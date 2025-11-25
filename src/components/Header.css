@@ -1,0 +1,73 @@
+.header {
+  position: fixed;   /* cố định header */
+  top: 0;
+  left: 220px;       /* cách trái bằng chiều rộng sidebar */
+  right: 0;
+  height: 60px;      /* chiều cao header bạn muốn */
+  background-color: white; /* hoặc màu bạn muốn */
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* thêm bóng nhẹ cho header */
+  z-index: 1100;     /* ưu tiên trên sidebar */
+}
+
+
+.search-bar {
+  width: 60%;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* Container cho notification + profile */
+.profile-area {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* khoảng cách giữa icon và profile */
+}
+
+/* Icon thông báo */
+.notification {
+  font-size: 24px;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Nếu muốn chấm đỏ báo số thông báo */
+.notification::after {
+  content: "3"; /* số thông báo */
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Avatar + tên */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile span {
+  font-weight: 500;
+  font-size: 16px;
+}

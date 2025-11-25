@@ -1,0 +1,33 @@
+/* src/pages/ParallaxCategory.css */
+.parallax-container {
+  width: 100%;
+  height: 400vh; /* 4 cảnh = 4 viewport height */
+  overflow-x: hidden;
+  position: relative;
+}
+
+.parallax-scene {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.scene-content {
+  text-align: center;
+}
+
+.scene-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.scene-content p {
+  font-size: 1.5rem;
+}

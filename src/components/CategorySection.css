@@ -1,0 +1,87 @@
+.category-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  justify-content: space-between;
+}
+
+.category-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.2s;
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.nav-btn:hover:not(:disabled) {
+  color: #007bff;
+}
+
+
+/* Vùng scroll thật sự */
+.category-row {
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-behavior: smooth;
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+
+}
+
+.category-row-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.category-row-wrapper.fade {
+  opacity: 0.2; /* mờ đi trong lúc chuyển */
+}
+
+.category-row::-webkit-scrollbar {
+  display: none;
+}
+
+
+.category-row-wrapper {
+  cursor: default; /* mặc định là mũi tên */
+}
+
+
+.category-row-wrapper:active {
+  cursor: grabbing; /* optional: khi bấm giữ */
+}
+
+/* --- Hàng thẻ cuộn --- */
+
+
+@media (max-width: 1199px) {
+  .category-row > * {
+    flex: 0 0 calc(100% / 3);
+  }
+}
+
+@media (max-width: 767px) {
+  .category-row > * {
+    flex: 0 0 calc(100% / 2);
+  }
+}

@@ -1,0 +1,47 @@
+
+.category-card {
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  width: 20%;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* canh ngang */
+  justify-content: center; /* canh dọc */
+  
+}
+/* khi hover: zoom + lên trên cùng */
+.category-card:hover {
+  transform: scale(1.0);
+  z-index: 999 !important;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.2);
+}
+
+/* icon */
+.category-card .icon {
+  font-size: 36px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 3px rgba(0,0,0,0.15));
+}
+
+/* text */
+.category-card .name {
+  font-weight: 600;
+  font-size: 16px;
+  width: 110px;
+  word-break: break-word;
+  user-select: none;
+}
+.popup-card {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  border-radius: 12px;
+  overflow: visible;
+  pointer-events: none; /* cực kỳ quan trọng để không mất hover */
+}
+
+/* màu */
+.category-card.blue { background: linear-gradient(135deg, #007bff, #00aaff); }
+.category-card.pink { background: linear-gradient(135deg, #ff4081, #ff80ab); }
+.category-card.purple { background: linear-gradient(135deg, #8e44ad, #b57edc); }

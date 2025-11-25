@@ -1,0 +1,39 @@
+.home {
+  padding:60px 20px;
+  background: #f7faff; /* nền nhạt */
+  margin-left: 220px; /* bù lại chỗ sidebar */
+  position: relative;
+  z-index: 1;
+}
+
+
+
+.header {
+  position: fixed;   /* cố định header */
+  top: 0;
+  left: 220px;       /* cách trái bằng chiều rộng sidebar */
+  right: 0;
+  height: 60px;      /* chiều cao header bạn muốn */
+  background-color: white; /* hoặc màu bạn muốn */
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* thêm bóng nhẹ cho header */
+  z-index: 1100;     /* ưu tiên trên sidebar */
+}
+
+
+/* Màu nền từng card - bạn có thể mở rộng */
+.category-card.color1 { background: linear-gradient(135deg, #4dc0b5 0%, #a0e9d5 100%);}
+.category-card.color2 { background: linear-gradient(135deg, #9c75db 0%, #bfadf7 100%);}
+.category-card.color3 { background: linear-gradient(135deg, #f7bb3b 0%, #f9d07e 100%);}
+.category-card.color4 { background: linear-gradient(135deg, #5eb9f9 0%, #8ad0ff 100%);}
+.category-card.color5 { background: linear-gradient(135deg, #7e88f5 0%, #a7a9ff 100%);}
+.category-card.color6 { background: linear-gradient(135deg, #f58ec7 0%, #f5a9cd 100%);}
+.category-card.color7 { background: linear-gradient(135deg, #ff8f75 0%, #ffa38c 100%);}
+.category-card.color8 { background: linear-gradient(135deg, #f36f7d 0%, #f88b9a 100%);}
+.category-card.color9 { background: linear-gradient(135deg, #b59efb 0%, #c1b3fa 100%);}
+.category-card.color10 { background: linear-gradient(135deg, #5ed5f7 0%, #93e2fb 100%);}
+.category-card.color11 { background: linear-gradient(135deg, #2ac3ff 0%, #4fc3ff 100%);}
+.category-card.color12 { background: linear-gradient(135deg, #44c7a6 0%, #6ac6b3 100%);}
