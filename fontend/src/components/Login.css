@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.auth-wrapper {
+  min-height: 100vh;
+  background: #e5e7eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-container {
+  position: relative;
+  width: 900px;
+  height: 520px;
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 0 25px 45px rgba(0,0,0,.25);
+}
+
+/* ================= FORM PANEL ================= */
+.form-panel {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform .8s ease-in-out;
+  z-index: 1;
+}
+
+/* ================= RED PANEL ================= */
+.overlay-panel {
+  width: 50%;
+  background: #ff2d2d;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  transition: transform .8s ease-in-out;
+  z-index: 2;
+  border-radius: 28px;
+}
+
+.overlay-panel h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.overlay-panel p {
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.overlay-panel button {
+  padding: 10px 36px;
+  border-radius: 999px;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.overlay-panel button:hover {
+  background: white;
+  color: #ff2d2d;
+}
+
+/* ================= FORM CONTENT ================= */
+.form-inner {
+  width: 70%;
+  text-align: center;
+}
+
+.form-inner h2 {
+  margin-bottom: 24px;
+  font-size: 26px;
+}
+
+.form-inner input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  background: #f1f1f1;
+  outline: none;
+}
+
+.form-inner input:focus {
+  outline: 2px solid #ff2d2d;
+}
+
+.primary {
+  padding: 10px 40px;
+  border-radius: 999px;
+  border: none;
+  background: #ff2d2d;
+  color: white;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: #e11d1d;
+}
+
+.forgot {
+  display: block;
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+/* ================= REGISTER MODE ================= */
+.register-mode .overlay-panel {
+  transform: translateX(-100%);
+}
+
+.register-mode .form-panel {
+  transform: translateX(100%);
+}
+
+/* ===== INPUT GROUP ===== */
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  background: #fafafa;
+  outline: none;
+}
+
+.input-group input.error {
+  outline: 2px solid #ff2d2d;
+  background: #ffecec;
+}
+
+.error-text {
+  display: block;
+  min-height: 16px;      /* 🔥 FIX CHIỀU CAO */
+  margin-top: 4px;
+  font-size: 12px;
+  color: #e74c3c;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.error-text.show {
+  opacity: 1;
+  visibility: visible;
+}

@@ -1,0 +1,188 @@
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* icon trái - logo giữa - profile phải */
+  height: 60px;
+  padding: 0 20px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 100;
+  position: fixed; 
+  top: 0;
+  left: 0;
+  right: 0;  
+}
+
+/* Menu icon nằm bên trái */
+.menu-icon {
+  font-size: 28px;
+  cursor: pointer;
+  user-select: none;
+  z-index: 101; /* luôn nổi trên header */
+}
+
+/* Logo căn giữa header */
+.logo {
+  position: absolute; /* để logo luôn ở giữa */
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: bold;
+  font-size: 28px;
+}
+
+/* Search wrapper nếu có */
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: flex-end/* căn giữa input nếu muốn */
+}
+
+
+
+/* Profile notification bên phải */
+.profile-area {
+  font-size: 20px;
+  z-index: 101;
+}
+
+/* Sidebar mặc định ẩn trượt ra */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100vh;
+  background-color: #5c4ce8;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 20px;
+  box-sizing: border-box;
+  transform: translateX(-100%);
+  transition: transform 0.35s ease;
+  z-index: 1000;
+}
+
+/* Khi mở */
+.sidebar.open {
+  transform: translateX(0);
+}
+
+/* Sidebar Logo */
+.sidebar .logo {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+/* Menu trong sidebar */
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.menu li:hover,
+.menu li.active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* User Group */
+.user-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 8px;
+}
+
+.user-icon {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logout */
+.logout {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 8px;
+}
+
+.logout:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 999;
+}
+
+/* Menu icon trong header khi sidebar đóng */
+.header-toggle {
+  display: none; /* nếu muốn giữ icon bên trái của sidebar, có thể bỏ class này */
+}
+/* Close icon X */
+
+.close-icon {
+  align-self: flex-end;
+  font-size: 18px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;          /* hình tròn */
+  background-color: #fff;       /* nền trắng */
+  color: #09005a;               /* màu chữ tím để nổi trên nền trắng */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+/* Hover effect */
+.close-icon:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  transform: scale(1.1);
+  color: #fff;
+}

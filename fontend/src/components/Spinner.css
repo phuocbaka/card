@@ -1,0 +1,32 @@
+.spinner {
+  height: 60px;
+  width: 130px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: url("../assets/bg-004.png");
+  background-size: cover; 
+  background-position: center;
+  background-repeat: no-repeat;
+  align-items: center;
+}
+
+.spinner-item {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 600;
+  color: #fff;
+  font-weight: 700;
+  padding: 0 5px;
+  text-shadow: 0 0 6px rgba(0,0,0,0.9);
+}
+
+.spinner-item.normal-text {
+  font-size: 15px;
+}
+
+.spinner-item.small-text {
+  font-size: 15px;
+}

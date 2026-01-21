@@ -1,0 +1,254 @@
+.Quiz-App {
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction:column;
+  align-items: center;
+  background-image: url("../assets/bg-005.jpg"); /* đổi ảnh theo bạn */
+  background-size: cover; 
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: sans-serif;
+}
+
+.quiz-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 60vh;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.quiz-controls{
+  display:flex;
+  margin-top:80px;
+  gap: 10px;
+}
+
+
+.explosion-container{
+  margin-bottom:0px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  width:10%;
+}
+.jp {
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.Quiz-timer {
+  color: red;
+  font-weight: bold;
+  margin-bottom: 12px;
+  font-size: 50px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  
+}
+
+.option-btn {
+  margin: 6px 0;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: none;
+  background-color: #e6e6e6;
+  cursor: pointer;
+}
+
+.option-btn:hover {
+  background-color: #dcdcdc;
+}
+
+.option-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Bomb dưới cùng quiz */
+.bomb-container {
+  margin-top: 20px;
+}
+
+.close-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;   /* cao hơn overlay + nhân vật */
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: #ff3b3b;
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 9998;
+}
+
+/* ⭐ Nhân vật luôn nằm dưới màn hình */
+.result-box {
+  position: fixed;
+  bottom: 220px;       /* dính đáy */
+  left: 50%;       /* căn giữa */
+  transform: translateX(-50%);
+  z-index: 9999;
+}
+
+.quiz-start-btn{
+  background: green;
+  padding: 10px 18px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+}
+.quiz-reset-btn{
+  background: #fc6565ff;
+  padding: 10px 18px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.quiz-reset-btn:disabled {
+  background: #777 ;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.quiz-start-btn:disabled {
+  background: #777 ;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.question{
+  background: rgba(0,0,0,0.6);
+  padding: 0px 10px;
+  width: fit-content;
+  max-width: 500px;      /* 🚀 giới hạn tối đa 500px */
+  margin: 10px auto;
+  border-radius: 6px;
+  white-space: normal;   /* 🚀 cho phép xuống dòng */
+}
+
+
+/* ================== RESPONSIVE ================== */
+
+/* PC lớn */
+@media (max-width: 1200px) {
+  .quiz-container {
+    width: 80%;
+  }
+
+  .option-btn {
+    font-size: 18px;
+  }
+
+  .explosion-container{
+  width:20%;
+}
+}
+
+/* Tablet ngang */
+@media (max-width: 992px) {
+  .quiz-container {
+    width: 100%;
+    padding: 20px;
+  }
+  .explosion-container{
+  width:15%;
+}
+  .jp {
+    font-size: 14px;
+  }
+
+  .option-btn {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .explosion-container Lottie {
+    width: 14%;
+  }
+}
+
+/* Tablet dọc – Mobile lớn */
+@media (max-width: 768px) {
+  .Quiz-App {
+    padding: 10px;
+  }
+  .explosion-container{
+  width:15%;
+}
+  .timer {
+    font-size: 50px;
+  }
+
+  .jp {
+    font-size: 14px;
+    text-align: center;
+  }
+
+
+  .option-btn {
+    padding: 10px 8px;
+    font-size: 15px;
+  }
+
+  .explosion-container {
+      width:60%;
+  }
+}
+
+/* Mobile nhỏ */
+@media (max-width: 480px) {
+  .timer {
+    font-size: 22px;
+  }
+
+  .jp {
+    font-size: 14px;
+  }
+  .explosion-container{
+  width:60%;
+}
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .option-btn {
+    width: 100%;
+    font-size: 16px;
+  }
+
+    .quiz-container {
+    width: 80%;
+    padding: 20px;
+  }
+}

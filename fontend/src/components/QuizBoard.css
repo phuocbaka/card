@@ -1,0 +1,561 @@
+/* ===================================================== */
+/* ================== CONTAINER ======================== */
+/* ===================================================== */
+
+.container {
+  text-align: center;
+  font-family: sans-serif;
+  min-height: 100vh;           
+}
+.bg1 {
+  background: url("../assets/42465.jpg") center/cover no-repeat;
+}
+
+.bg2 {
+  background: url("../assets/bg-quizboard.png") center/cover no-repeat;
+}
+.bg3 {
+  background: url("../assets/bg-001.png") center/cover no-repeat;
+}
+
+
+/* ===================================================== */
+/* ==================== BOARD ========================== */
+/* ===================================================== */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+
+  width: 90vw;
+  max-width: 500px;
+  aspect-ratio: 7/7;
+
+  margin: 20px auto;
+  perspective: 2000px;
+  position: relative;
+  overflow: hidden;
+}
+
+.board-bg {
+  position: absolute;
+  inset: 0;
+
+  background-image: url("../assets/sushi.png"); /* ảnh BG */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain; /* 🔥 KHÔNG tràn */
+
+  opacity: 0;
+  transition: opacity 0.5s ease;
+
+  z-index: 0; /* nằm dưới cell */
+  pointer-events: none;
+}
+
+.board-bg.show {
+  opacity: 1;
+}
+
+
+/* ===================================================== */
+/* ==================== CELL =========================== */
+/* ===================================================== */
+
+.board-cell {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease;
+}
+
+/* Hover nâng khối */
+.board-cell:hover {
+  transform: translateY(-4px);
+}
+
+/* Flip */
+.board-cell.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Charging */
+.board-cell.charging {
+  animation: inflate 0.25s ease-out forwards;
+}
+
+/* Crack */
+.board-cell.crack {
+  animation: shake 0.15s linear infinite;
+}
+
+.board-cell.crack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 0 35%,
+    rgba(0, 0, 0, 0.4) 36% 38%,
+    transparent 39% 100%
+  );
+  animation: crackFlash 0.12s steps(1) forwards;
+}
+
+/* Hidden cell */
+.board-cell.hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ===================================================== */
+/* ================== CELL FACES ======================= */
+/* ===================================================== */
+
+.board-cell .cell-front,
+.board-cell .cell-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  backface-visibility: hidden;
+  box-sizing: border-box;
+  font-weight: bold;
+}
+
+/* Front */
+.cell-front {
+  font-size: calc(18px + 1vw);
+  color: #333;
+
+  background: linear-gradient(145deg, #d9d9d9, #a9a9a9);
+
+  border-top: 11px solid #f5f5f5;
+  border-left: 11px solid #eeeeee;
+  border-right: 11px solid #8a8a8a;
+  border-bottom: 11px solid #6f6f6f;
+}
+
+/* Back */
+.cell-back {
+  transform: rotateY(180deg);
+  padding: 6px;
+
+  font-size: calc(10px + 0.6vw);
+  text-align: center;
+  color: #fff;
+
+  background: linear-gradient(145deg, #74b9ff, #0984e3);
+
+  border-top: 11px solid #a7d1ff;
+  border-left: 11px solid #8cc4ff;
+  border-right: 11px solid #055fa8;
+  border-bottom: 11px solid #044b86;
+
+  box-shadow:
+    0 8px 0 #044b86,
+    0 12px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* ===================================================== */
+/* ==================== MODAL ========================== */
+/* ===================================================== */
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background-color: rgba(1, 1, 1, 0.7);
+  border-radius: 12px;
+
+  padding: 4vw;
+  width: 90vw;
+  max-width: 400px;
+  min-width: 260px;
+
+  z-index: 100;
+  color: #fff;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Modal title */
+.modal h3 {
+  font-size: calc(16px + 1vw);
+  line-height: 1.3;
+}
+
+/* Timer */
+.timer {
+  font-weight: bold;
+  font-size: calc(14px + 0.5vw);
+}
+
+/* Options */
+.modal .options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+}
+
+.modal .option-btn {
+  padding: 1vh 1vw;
+  font-size: calc(14px + 0.5vw);
+
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid #888;
+
+  background-color: #fff;
+  color: #000;
+
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.modal .option-btn:hover {
+  transform: scale(1.05);
+}
+
+.modal .option-btn.correct {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+.modal .option-btn.wrong {
+  background-color: #f44336;
+  color: #fff;
+}
+
+/* Feedback */
+.modal .feedback {
+  font-weight: bold;
+  font-size: calc(14px + 0.5vw);
+}
+
+.modal .feedback.correct {
+  color: #4caf50;
+}
+
+.modal .feedback.wrong {
+  color: #f44336;
+}
+
+/* ===================================================== */
+/* ==================== BUTTON ========================= */
+/* ===================================================== */
+
+.bg-question-btn {
+  display: block;
+  margin: 10px auto;
+  padding: 10px 20px;
+
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+
+  background-color: #4caf50;
+  color: #fff;
+  cursor: pointer;
+}
+
+.bg-question-btn:disabled {
+  background: #bdbdbd; /* ❗ xám */
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* ===================================================== */
+/* ================== EXPLOSION ======================== */
+/* ===================================================== */
+
+.brick-explosion-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.brick-explosion {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.brick-piece {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  border-radius: 3px;
+
+  background: linear-gradient(145deg, #cfcfcf, #8a8a8a);
+  box-shadow:
+    inset 0 -2px 4px rgba(255,255,255,0.4),
+    0 6px 10px rgba(0,0,0,0.4);
+}
+
+/* ===================================================== */
+/* ================= ANIMATIONS ======================== */
+/* ===================================================== */
+
+@keyframes inflate {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.15); }
+}
+
+@keyframes shake {
+  0%   { transform: translate(0, 0) scale(1.15); }
+  25%  { transform: translate(-2px, 1px) scale(1.15); }
+  50%  { transform: translate(2px, -1px) scale(1.15); }
+  75%  { transform: translate(-1px, -2px) scale(1.15); }
+  100% { transform: translate(0, 0) scale(1.15); }
+}
+
+@keyframes crackFlash {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+
+/* ===================================================== */
+/* ================= RESPONSIVE ======================== */
+/* ===================================================== */
+
+@media (max-width: 400px) {
+  .modal {
+    width: 95vw;
+    padding: 5vw;
+  }
+}
+
+
+
+
+.feedback-box {
+  display: flex;
+  justify-content: center;
+  gap: 1vw;
+  margin-bottom: 2vh; /* tạo khoảng cách dưới */
+}
+
+.feedback-box .box {
+  flex: 1;
+  padding: 2vh 1vw;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: calc(14px + 0.5vw);
+  color: #fff;
+  background-color: #555; /* trạng thái tắt đèn */
+  opacity: 0.4;           /* mờ khi chưa chọn */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.feedback-box .box.correct.active {
+  background-color: #329fff;
+  opacity: 1;
+}
+
+.feedback-box .box.wrong.active {
+  background-color: #f44336;
+  opacity: 1;
+}
+/* ===================================================== */
+/* ================= gameover ======================== */
+/* ===================================================== */
+.gameover-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.gameover-popup {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.reset-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
+/* Overlay nền mờ */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Popup chính giữa */
+.popup-box {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  min-width: 300px;
+}
+
+/* Tiêu đề */
+.popup-box h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+/* Điểm */
+.popup-box h1 {
+  font-size: 48px;
+  margin: 10px 0;
+  color: #ff6600;
+}
+
+/* Button */
+.popup-box button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #5c5c5c;
+  color: #fff;
+  cursor: pointer;
+}
+
+.popup-box button:hover {
+  background: #444;
+}
+
+.reset-btn {
+  margin-top: 8px;
+  padding: 8px 16px;
+  background: #ff5252;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reset-btn:disabled {
+  background: #bdbdbd; /* ❗ xám */
+  color: #666;
+  cursor: not-allowed;
+}
+
+.answer-status {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 15px; /* cách timer và options */
+  gap: 20px;
+}
+
+.status-box {
+  padding: 10px 20px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  color: #555;
+  font-weight: bold;
+  user-select: none;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.status-box.correct {
+  background-color: #4caf50;  /* giống option.correct */
+  border-color: #388e3c;
+  color: white;
+  box-shadow: 0 0 10px #4caf50aa;
+}
+
+.status-box.wrong {
+  background-color: #f44336;  /* giống option.wrong */
+  border-color: #d32f2f;
+  color: white;
+  box-shadow: 0 0 10px #f44336aa;
+}
+
+.bg-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.bg-input input {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.2s ease;
+  width: 200px;
+}
+
+.bg-input input:focus {
+  border-color: #87f1ac;
+  box-shadow: 0 0 8px rgba(5, 80, 52, 0.4);
+}
+
+.bg-input button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4caf50;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bg-input button:hover {
+  background-color: #398c3baa;
+  box-shadow: 0 4px 8px rgba(1, 62, 23, 0.3);
+}
+
+.bg-input button:active {
+  transform: scale(0.97);
+}

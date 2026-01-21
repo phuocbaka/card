@@ -1,0 +1,219 @@
+.Match-App {
+  text-align: center;
+  min-height: 100vh;
+  background-image: url("../assets/41524.jpg"); /* đổi ảnh theo bạn */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+
+.card-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  justify-items: center;
+  gap: 16px;
+  margin-top: 20px;
+
+  /* height auto tự tăng */
+  width: 100%;
+  max-width: 1300px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+.card-wrapper.grouped {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;   /* nhỏ vừa đủ */
+  height: 300px;  /* để stack nằm giữa */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none; /* không cản click */
+}
+
+.card {
+  width: 98px;
+  height: 130px;
+  background: url("../assets/bg-card.png") center/contain no-repeat;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,1);
+  font-size: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative; /* cần để animate x,y */
+  user-select: none;
+}
+
+/* Khi gom thẻ – tất cả card về 1 điểm trung tâm */
+.card-wrapper.grouped .card {
+  position: absolute !important;
+  transform: translate(-50%, -50%);}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.button-row button {
+  min-width: 140px;
+  height: 46px;
+  margin: 8px;
+  border-radius: 14px;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+
+  background: linear-gradient(#ffd26f, #f59e0b);
+  color: #4b2e00;
+
+  box-shadow: 0 6px 0 rgba(0,0,0,.45);
+  transition: all .25s ease;
+}
+
+/* Hover nổi lên */
+.Match-App button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0 rgba(0,0,0,.55);
+}
+
+/* Khi bấm xuống */
+.Match-App button:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(0,0,0,.6);
+}
+
+/* Nút Start */
+button[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Tùy chọn nếu muốn 3 màu khác nhau */
+.Match-App button:nth-child(1) {
+  background: linear-gradient(#ffd26f, #f5a623);
+  color: #6f2008;;
+}
+
+.Match-App button:nth-child(2) {
+  background: linear-gradient(#ffd26f, #f5a623);
+  color: #6f2008;;
+}
+
+.Match-App button:nth-child(3) {
+  background: linear-gradient(#ff6b6b, #c62828);
+  color: #6f2008;;
+}
+
+
+.close-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;   /* cao hơn overlay + ảnh */
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: #ff3b3b;
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 9998;
+}
+
+/* ⭐ Nhân vật luôn nằm dưới màn hình */
+.result-box {
+  position: fixed;
+  bottom: 170px;       /* dính đáy */
+  left: 50%;       /* căn giữa */
+  transform: translateX(-50%);
+  z-index: 9999;
+}
+
+.Match-App .timer {
+  color: #6f2008;
+  font-weight: bold;
+
+  width: 260px;              /* chỉnh theo size ảnh */
+  height: 80px;
+
+  margin: 0 auto 12px;       /* căn giữa trên màn hình */
+  
+  background: url("../assets/btn_03.png") no-repeat center;
+  background-size: contain;
+
+  display: flex;             /* 🔥 căn giữa nội dung */
+  justify-content: center;
+  align-items: center;
+  
+  font-size: 22px;
+  text-align: center;
+}
+
+
+.score {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  width: 340px;
+  height: 190px;
+
+  display: flex;
+  flex-direction: column;   /* 🔥 để chữ xếp dọc */
+  justify-content: center;
+  align-items: center;
+
+  background: url("../assets/score_03.png") no-repeat center;
+  background-size: contain;
+
+  color: #fff;
+  text-align: center;
+}
+
+/* dòng "Tổng Điểm" */
+.score p:first-child {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* dòng điểm */
+.score p:last-child {
+  margin: 5px 0 0 0;
+  font-size: 44px;
+  font-weight: 900;
+}
+
+
+/* hiệu ứng bật lên */
+@keyframes popUp {
+  0%   { transform: translate(-50%, -60%) scale(.6); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}

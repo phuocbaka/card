@@ -1,0 +1,26 @@
+.container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.sourceLeft {
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+}
+
+.sourceCenter {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.sourceRight {
+  position: absolute;
+  bottom: 0;
+  right: 15%;
+}

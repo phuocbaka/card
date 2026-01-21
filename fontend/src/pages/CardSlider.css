@@ -1,0 +1,362 @@
+/* ===== Wrapper tổng ===== */
+.CardSlider {
+  background: url("../assets/anime-8788959_1280.jpg") no-repeat center;
+  background-size: cover;
+  min-height: 100svh; /* tốt hơn vh trên mobile */
+}
+
+/* ===== Coverflow ===== */
+.coverflow-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== Card ===== */
+.cover-card {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 230px;
+  width: 150px;
+  border-radius: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.9);
+  transform-style: preserve-3d;
+  perspective: 1400px;
+  cursor: pointer;
+  
+}
+
+.cover-content.back {
+  transform: rotateY(180deg); /* đảo lại mặt sau */
+}
+
+/* ===== Icon ===== */
+.cover-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+/* ===== Text ===== */
+h3 {
+  font-size: 12px;
+}
+
+p {
+  text-align: center;
+  line-height: 1.4;
+}
+
+.detail-container-card {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  pointer-events: auto;
+}
+
+#rain-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ===== Wrapper của progress ===== */
+.card-progress-wrapper {
+  position: absolute;
+  top: 90px;               /* chỉnh theo layout */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  z-index: 30;             /* 🔥 CAO HƠN canvas + card */
+  pointer-events: none;
+}
+
+/* ===== Thanh nền ===== */
+.game-progress {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 420px;
+  height: 50px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.rail {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 999px;
+  transform: translateY(-50%);
+  overflow: hidden;
+}
+
+.rail-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #9fd3ff,
+    #ffffff
+  );
+  box-shadow: 0 0 10px #9fd3ff;
+  transition: width 0.5s ease;
+}
+
+.cover-icon h3{
+  font-size: 15px
+}
+
+.train-icon {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -120%);
+  font-size: 28px;
+  filter: drop-shadow(0 0 6px #9fd3ff);
+  transition: left 0.5s ease;
+  animation: train-bounce 1s infinite alternate;
+}
+
+@keyframes train-bounce {
+  from { transform: translate(-50%, -120%) }
+  to   { transform: translate(-50%, -135%) }
+}
+.stations {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.station {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+}
+
+.station.active {
+  background: #ffffff;
+  box-shadow: 0 0 6px #9fd3ff;
+}
+
+/* Text */
+.process-text-top {
+  position: absolute;
+  top: 80px;                 /* chỉnh cao thấp theo layout */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  pointer-events: none;
+
+  padding: 6px 16px;
+  border-radius: 5px;
+
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  color: #ffffff;
+
+  /* nền glass game */
+  background: linear-gradient(
+    180deg,
+    rgba(40, 50, 90, 0.85),
+    rgba(15, 20, 40, 0.85)
+  );
+
+  /* viền phát sáng */
+  box-shadow:
+    0 0 8px rgba(120,150,255,0.6),
+    inset 0 0 6px rgba(255,255,255,0.15);
+
+  text-shadow:
+    0 0 6px rgba(150,180,255,0.9),
+    0 0 12px rgba(120,160,255,0.7);
+
+  animation: process-pulse 2.4s ease-in-out infinite;
+}
+
+/* nhịp đập nhẹ */
+@keyframes process-pulse {
+  0%   { transform: translateX(-50%) scale(1); }
+  50%  { transform: translateX(-50%) scale(1.05); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+.sample-wrapper{
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sample-group{
+  margin-bottom: 6px;
+}
+
+.sample-group button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(0,0,0,.6);
+  border: 1px solid rgba(255,255,255,.25);
+  color: white;
+  cursor: pointer;
+  transition: .2s;
+  margin-right: 8px;
+}
+
+.sample-group button:last-child{
+  margin-right: 0;
+}
+.sample-group button:hover {
+  background: rgba(255,255,255,.2);
+}
+
+.sample-group button.active {
+  background: #7b5bff;
+  border-color: white;
+}
+
+.sample-box {
+  width: 440px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(0,0,0,.55);
+  border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(6px);
+  color: white;
+}
+.sample-box h4{
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sample-box p{
+  margin: 0;
+  font-size: 15px;
+  opacity: .9;
+}
+
+.sample-box.purple{
+  border-color:#c19bff;
+  box-shadow:0 0 18px #c19bff;
+}
+
+.sample-box.green{
+  border-color:#9bffb6;
+  box-shadow:0 0 18px #9bffb6;
+}
+
+
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .cover-card {
+    width: 220px;
+    height: 260px;
+  }
+
+  .cover-content h3 {
+    font-size: 18px;
+  }
+
+  .cover-icon {
+    font-size: 42px;
+  }
+}
+
+/* ---------- Mobile landscape ---------- */
+@media (max-width: 820px) {
+  .cover-card {
+    width: 200px;
+    height: 240px;
+  }
+
+  .cover-content h3 {
+    font-size: 16px;
+  }
+
+  .cover-icon {
+    font-size: 36px;
+  }
+}
+
+/* ---------- Mobile portrait ---------- */
+@media (max-width: 600px) {
+  .coverflow-wrapper {
+    transform: scale(0.85);
+  }
+
+  .cover-card {
+    width: 170px;
+    height: 250px;
+  }
+
+  .cover-content h3 {
+    font-size: 15px;
+  }
+
+  .cover-icon {
+    font-size: 32px;
+  }
+
+  .process-text-top {
+    font-size: 16px;
+    top: 70px;
+  }
+
+.processbar-wrapper {
+    width: 490px !important;
+
+}
+}
+
+
+
+
+/* ---------- Small Mobile ---------- */
+@media (max-width: 420px) {
+  .coverflow-wrapper {
+    transform: scale(0.75);
+  }
+
+  .cover-card {
+    width: 160px;
+    height: 190px;
+  }
+
+  .cover-content h3 {
+    font-size: 14px;
+  }
+
+  .cover-icon {
+    font-size: 28px;
+  }
+
+  .process-text-top {
+    font-size: 14px;
+  }
+
+  .sample-wrapper{
+  top: 120px;
+
+}
+
+.sample-box {
+  width: 280px;
+}
+}

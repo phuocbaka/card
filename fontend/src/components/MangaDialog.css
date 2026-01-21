@@ -1,0 +1,62 @@
+.scene {
+  width: 100vw;
+  height: 100vh;
+  background-image: url("../assets/bg-ramen.png");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  font-family: system-ui, sans-serif;
+}
+
+/* Dialog box */
+.dialog {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+/* Speaker name */
+.speaker {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #ffd86b;
+}
+
+/* Text */
+.text {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Choices */
+.choices {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choices button {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.choices button:hover {
+  background: #ffd86b;
+}

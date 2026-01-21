@@ -1,0 +1,244 @@
+
+.slot-app {
+  min-height: 100vh;
+  text-align: center;
+
+  background-image: url("../assets/bg-002.jpg"); /* đổi ảnh theo bạn */
+  background-size: cover; 
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== CONTROL PANEL ===== */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: 22px;
+  margin-top: 80px;
+  margin-bottom: 20px;
+}
+
+.time-display {
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #19413a;
+}
+
+/* ===== BUTTON STYLE ===== */
+.btn-group {
+  display: flex;
+  gap: 16px;
+}
+
+
+/* START BUTTON */
+.start {
+  background: green;
+  padding: 10px 18px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.start:hover:not(:disabled) {
+  transform: scale(1.05);
+  background: #00b300;
+}
+
+/* RESET BUTTON */
+.reset {
+  background: red;
+  padding: 10px 18px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.reset:hover:not(:disabled) {
+  transform: scale(1.05);
+  background: #ff3b3b;
+}
+
+/* DISABLED */
+.reset:disabled {
+  background: #777 !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.start:disabled {
+  background: #777 !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+
+
+.reel-inner.selected {
+  box-shadow: inset 0 0 0 10px yellow;
+  border-radius: 12px;
+  animation: glowBlink 0.6s infinite alternate ease-in-out;
+}
+
+
+/* -------- RESULT OVERLAY -------- */
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+}
+
+.result-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;   /* cao hơn overlay + ảnh */
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: #ff3b3b;
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* ⭐ Score giữa màn hình */
+.result-score-center {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  display: flex;
+  flex-direction: column;   /* 🔥 để chữ xếp dọc */
+  justify-content: center;
+  align-items: center;
+  width: 200px;
+  height: 190px;
+  background: url("../assets/score_03.png") no-repeat center;
+  background-size: contain;
+}
+
+.result-title {
+  font-size: 20px;
+  margin: 0;
+}
+
+.result-value {
+  font-size: 46px;
+  margin: 0;
+  font-weight: bold;
+}
+
+/* nhân vật luôn ở dưới */
+.result-character {
+  position: absolute;
+  bottom: 221px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* row */
+.reel-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;      /* ⭐ Cho phép rớt xuống */
+  width: 100%;
+}
+
+/* floating +1 */
+.float-plus {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  font-weight: 900;
+  color: yellow;
+  text-shadow: 0 0 12px red;
+  pointer-events: none;
+}
+
+.reel-inner {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.reel-inner.selected {
+  border-color: yellow;
+}
+
+
+
+/* ================= DESKTOP (>=1200px) ================= */
+
+
+/* ================= LAPTOP / TABLET NGANG (992px - 1199px) ================= */
+
+
+/* ================= TABLET DỌC (768px - 991px) ================= */
+@media (max-width:991px){
+
+
+  .control-panel{
+    margin-top: 80px;
+  }
+
+  .btn-group button{
+    font-size:16px;
+    padding: 8px 14px;
+  }
+
+  .result-score-center{
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+
+/* ================= MOBILE (<= 767px) ================= */
+@media (max-width:767px){
+
+
+  .reel-inner{
+    flex: 0 0 calc((100% - (16px * 2)) / 3);
+  }
+
+
+  .btn-group button{
+    font-size:14px;
+    padding: 6px 12px;
+  }
+
+}
+
+
+/* ================= SMALL MOBILE (<= 480px) ================= */
+@media (max-width:480px){
+
+
+
+  .result-score-center{
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+}

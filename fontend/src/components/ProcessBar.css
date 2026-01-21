@@ -1,0 +1,96 @@
+.processbar-wrapper {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom)); /* luôn dính đáy kể cả iPhone */
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 92vw;      /* 🔥 auto theo màn hình */
+  max-width: 300px; /* PC không quá to */
+  min-width: 260px; /* mobile không quá nhỏ */
+  
+  z-index: 9999;
+  pointer-events: none;
+}
+
+
+/* Wrapper cho track + icon */
+.processbar-track-wrapper {
+  position: relative;
+}
+
+/* Track */
+.processbar-track {
+  position: relative;
+  height: 14px;
+  background: linear-gradient(180deg, #44ff00, #3b3b3b);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 2px 5px rgba(0,0,0,0.8),
+    0 0 12px rgba(140,170,255,0.4);
+  overflow: hidden;
+  top: 20px;
+}
+
+/* Fill */
+.processbar-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #61f4ff,
+    #9c7bff,
+    #ff78d6
+  );
+  border-radius: 20px;
+  transition: width 0.9s ease; /* 🐌 chậm */
+  box-shadow: 0 0 12px rgba(180,120,255,0.8);
+}
+
+/* Shine */
+.processbar-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.25),
+    transparent
+  );
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+/* ===================== */
+/* 🐌 SNAIL ICON        */
+/* ===================== */
+
+.processbar-snail {
+  position: absolute;
+  top: -22px;
+  left: 0; /* 🟢 bắt đầu từ đầu thanh */
+  font-size: 44px;
+  transition: left 0.9s ease;
+  z-index: 5;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0px 3px rgba(0,0,0,0.7))
+    drop-shadow(0 0 16px rgba(200,160,255,1));
+  animation: snail-float 2.8s ease-in-out infinite;
+
+  
+}
+
+
+
+/* bò nhẹ */
+@keyframes snail-float {
+  0%   { transform: scaleX(-1) translateY(2px); }
+  50%  { transform: scaleX(-1) translateY(0); }
+  100% { transform: scaleX(-1) translateY(2px); }
+}
+
+

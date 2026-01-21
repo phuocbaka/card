@@ -1,0 +1,58 @@
+.snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* Bông tuyết */
+.snowflake {
+  position: absolute;
+  top: -10vh;
+
+  background: white;
+  border-radius: 50%;
+  opacity: 0.9;
+
+  animation-name: fallSnow, swaySnow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Lớp xa nhất */
+.layer-1 {
+  filter: blur(1px);
+  opacity: 0.9;
+  z-index: 3;
+}
+
+/* Lớp trung */
+.layer-2 {
+  filter: blur(2px);
+  opacity: 0.6;
+  z-index: 2;
+}
+
+/* Lớp xa – mờ */
+.layer-3 {
+  filter: blur(3px);
+  opacity: 0.35;
+  z-index: 1;
+}
+
+/* Rơi xuống */
+@keyframes fallSnow {
+  0% { transform: translateY(-10vh); }
+  100% { transform: translateY(110vh); }
+}
+
+/* Lắc trái/phải */
+@keyframes swaySnow {
+  0% { margin-left: calc(var(--sway) * -1); }
+  50% { margin-left: var(--sway); }
+  100% { margin-left: calc(var(--sway) * -1); }
+}

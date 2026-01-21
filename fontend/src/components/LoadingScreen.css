@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=RocknRoll+One&display=swap');
+
+.japan-loading-container {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;          /* nền trắng */
+  overflow: hidden;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* text thư pháp (đen trên trắng) */
+.japan-text {
+  font-family: 'RocknRoll One', sans-serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #000;
+  z-index: 10;
+}
+
+/* dust giấy Nhật (grain) – vẫn nhẹ và không cần ảnh */
+.japan-dust-layer {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,0,0,0.035), transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(0,0,0,0.028), transparent 58%),
+    radial-gradient(circle at 60% 90%, rgba(0,0,0,0.03), transparent 60%),
+    linear-gradient(0deg, rgba(0,0,0,0.015), transparent 55%);
+  opacity: 0.55;
+  transform: translate3d(0,0,0);
+}
+
+/* --- SAKURA (v2: có gió, có xoay, có biến thiên màu/size) --- */
+.sakura-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+
+.sakura-petal {
+  position: absolute;
+  top: -12vh;
+
+  /* màu theo hue để trông tự nhiên hơn */
+  background: radial-gradient(circle at 30% 30%, hsl(var(--hue) 90% 82%), hsl(var(--hue) 92% 70%));
+  border-radius: 70% 100% 70% 100%;
+  opacity: var(--opacity);
+  filter: blur(0.2px);
+
+  animation:
+    sakuraFall var(--dur) linear var(--delay) infinite,
+    sakuraTilt 3.6s ease-in-out var(--delay) infinite;
+  transform-origin: 50% 50%;
+}
+
+/* rơi theo đường cong (gió) + xoay theo thời gian */
+@keyframes sakuraFall {
+  0%   { transform: translate3d(0px, -12vh, 0) rotate(0deg); }
+  50%  { transform: translate3d(calc(var(--amp) * -0.55), 55vh, 0) rotate(calc(var(--spin) * 0.55)); }
+  100% { transform: translate3d(calc(var(--amp) * 0.9), 112vh, 0) rotate(var(--spin)); }
+}
+
+/* lắc nhẹ kiểu cánh hoa rung theo gió */
+@keyframes sakuraTilt {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50%      { transform: rotate(10deg) scale(0.98); }
+}
+
+/* --- SUMI-E splash (SVG) --- */
+.sumi-wrap {
+  position: absolute;
+  width: min(520px, 80vw);
+  height: min(520px, 80vw);
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sumi-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Sakura container */
+.sakura-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.sakura-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -10vh;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 30% 30%, #ffd8e6, #ffb7d2);
+  border-radius: 70% 100% 70% 100%;
+  opacity: 0.85;
+
+  animation-name: sakuraFall, sakuraSway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+@keyframes sakuraFall {
+  0% {
+    transform: translateY(-10vh);
+  }
+  100% {
+    transform: translateY(120vh);
+  }
+}
+
+@keyframes sakuraSway {
+  0% { margin-left: -20px; }
+  100% { margin-left: 20px; }
+}
+

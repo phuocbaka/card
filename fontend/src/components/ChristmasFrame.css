@@ -1,0 +1,65 @@
+.christmas-frame {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #ffffff; /* nền đỏ */
+}
+
+/* --- Khung trang trí trên --- */
+.top-decoration {
+
+height: 68%;
+
+background-repeat: repeat-x;
+z-index: 5;
+}
+
+/* --- Tuần lộc bên trái --- */
+.reindeer {
+  position: absolute;
+  left: 0;
+  top: 150px;
+  width: 140px;
+  height: 220px;
+
+  z-index: 6;
+}
+
+/* --- Cây thông + quà bên phải --- */
+.tree {
+  position: absolute;
+  right: 0;
+  bottom: 40px;
+  width: 280px;
+  height: 380px;
+
+  z-index: 6;
+}
+
+/* --- Nền tuyết dưới --- */
+.bottom-snow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 180px;
+
+  z-index: 4;
+}
+
+/* --- Khung trắng ở giữa (để bạn bỏ content) --- */
+.frame-content {
+  position: absolute;
+  top: 140px;
+  left: 40px;
+  right: 40px;
+  bottom: 180px;
+
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+
+  z-index: 10;
+  box-shadow: 0 0 20px rgba(0,0,0,0.15);
+}

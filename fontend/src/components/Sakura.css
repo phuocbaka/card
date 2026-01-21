@@ -1,0 +1,48 @@
+.sakura-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.petal-wrapper {
+  position: absolute;
+  top: -10vh;
+  animation-name: fallAnime;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.petal {
+  background: radial-gradient(ellipse at center, #ffb7c5 0%, #ff80a8 70%, #ff4f88 100%);
+  border-radius: 60% 40% 70% 30%;
+  opacity: 0.9;
+  animation-name: swayAnime, rotateAnime;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out, linear;
+}
+
+.layer-1 { filter: blur(1px); opacity: 0.95; z-index: 3; }
+.layer-2 { filter: blur(2px); opacity: 0.6;  z-index: 2; }
+.layer-3 { filter: blur(3px); opacity: 0.35; z-index: 1; }
+
+@keyframes fallAnime {
+  0% { transform: translate(0, -10vh); }
+  100% { transform: translate(var(--drift), 110vh); }
+}
+
+@keyframes swayAnime {
+  0%   { margin-left: -10px; }
+  50%  { margin-left: 10px; }
+  100% { margin-left: -10px; }
+}
+
+@keyframes rotateAnime {
+  0%   { transform: rotateX(0deg) rotateZ(0deg); }
+  50%  { transform: rotateX(180deg) rotateZ(90deg); }
+  100% { transform: rotateX(360deg) rotateZ(180deg); }
+}
